@@ -1,0 +1,379 @@
+{
+  "v": 0,
+  "components": {
+    "navigation-appshell": {
+      "id": "navigation-appshell",
+      "path": "./stories/app-shell.stories.tsx",
+      "name": "AppShell",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/app-shell.stories.tsx: (10:0)\n> 10 | const meta = {\n     | ^\n\n./stories/app-shell.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { LayoutDashboard, Map, Search, Settings } from \"lucide-react\";\nimport { Sidebar } from \"../src/components/layout/sidebar\";\nimport { Topbar } from \"../src/components/layout/topbar\";\nimport { Breadcrumbs } from \"../src/components/layout/breadcrumbs\";\nimport { PageHeader } from \"../src/components/layout/page-header\";\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"../src/components/ui/card\";\nimport { Button } from \"../src/components/ui/button\";\n\nconst meta = {\n  title: \"Navigation/AppShell\",\n  parameters: { layout: \"fullscreen\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const TableauDeBord: Story = {\n  render: () => (\n    <div className=\"flex min-h-screen\" data-theme=\"mre\">\n      <Sidebar\n        title=\"Tivela · MRE\"\n        items={[\n          { label: \"Tableau de bord\", icon: <LayoutDashboard aria-hidden />, active: true, href: \"#\" },\n          { label: \"Recherche\", icon: <Search aria-hidden />, href: \"#\" },\n          { label: \"Zones\", icon: <Map aria-hidden />, href: \"#\" },\n          { label: \"Réglages\", icon: <Settings aria-hidden />, href: \"#\" },\n        ]}\n        footer={\n          <div className=\"flex items-center gap-2 px-2 py-1 text-xs text-muted-foreground\">\n            <span className=\"size-2 rounded-full bg-success\" aria-hidden />\n            Connecté\n          </div>\n        }\n      />\n      <div className=\"flex min-w-0 flex-1 flex-col\">\n        <Topbar\n          onMenuClick={() => {}}\n          actions={\n            <>\n              <Button variant=\"ghost\" size=\"sm\">\n                Aide\n              </Button>\n              <Button size=\"sm\">Nouvelle recherche</Button>\n            </>\n          }\n        >\n          <Breadcrumbs\n            items={[\n              { label: \"MRE\", href: \"#\" },\n              { label: \"Projets\", href: \"#\" },\n              { label: \"Appartement Casablanca\" },\n            ]}\n          />\n        </Topbar>\n        <main className=\"flex-1 space-y-6 p-6\">\n          <PageHeader\n            title=\"Appartement — Casablanca\"\n            description=\"Suivi de votre projet d'achat, estimation et démarches.\"\n            actions={\n              <>\n                <Button variant=\"outline\">Comparer</Button>\n                <Button>Contacter un agent</Button>\n              </>\n            }\n          />\n          <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n            <Card>\n              <CardHeader>\n                <CardTitle>Budget</CardTitle>\n                <CardDescription>Enveloppe validée</CardDescription>\n              </CardHeader>\n              <CardContent className=\"tv-num text-2xl font-semibold\">2 450 000 MAD</CardContent>\n            </Card>\n            <Card>\n              <CardHeader>\n                <CardTitle>Surface</CardTitle>\n                <CardDescription>Surface habitable</CardDescription>\n              </CardHeader>\n              <CardContent className=\"tv-num text-2xl font-semibold\">96 m²</CardContent>\n            </Card>\n            <Card>\n              <CardHeader>\n                <CardTitle>Confiance</CardTitle>\n                <CardDescription>Qualité des données</CardDescription>\n              </CardHeader>\n              <CardContent className=\"text-2xl font-semibold\">Élevée</CardContent>\n            </Card>\n          </div>\n        </main>\n      </div>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "navigation-appshell--tableau-de-bord",
+          "name": "Tableau De Bord",
+          "snippet": "const TableauDeBord = () => (\n  <div className=\"flex min-h-screen\" data-theme=\"mre\">\n    <Sidebar\n      title=\"Tivela · MRE\"\n      items={[\n        { label: \"Tableau de bord\", icon: <LayoutDashboard aria-hidden />, active: true, href: \"#\" },\n        { label: \"Recherche\", icon: <Search aria-hidden />, href: \"#\" },\n        { label: \"Zones\", icon: <Map aria-hidden />, href: \"#\" },\n        { label: \"Réglages\", icon: <Settings aria-hidden />, href: \"#\" },\n      ]}\n      footer={\n        <div className=\"flex items-center gap-2 px-2 py-1 text-xs text-muted-foreground\">\n          <span className=\"size-2 rounded-full bg-success\" aria-hidden />\n          Connecté\n        </div>\n      }\n    />\n    <div className=\"flex min-w-0 flex-1 flex-col\">\n      <Topbar\n        onMenuClick={() => {}}\n        actions={\n          <>\n            <Button variant=\"ghost\" size=\"sm\">\n              Aide\n            </Button>\n            <Button size=\"sm\">Nouvelle recherche</Button>\n          </>\n        }\n      >\n        <Breadcrumbs\n          items={[\n            { label: \"MRE\", href: \"#\" },\n            { label: \"Projets\", href: \"#\" },\n            { label: \"Appartement Casablanca\" },\n          ]}\n        />\n      </Topbar>\n      <main className=\"flex-1 space-y-6 p-6\">\n        <PageHeader\n          title=\"Appartement — Casablanca\"\n          description=\"Suivi de votre projet d'achat, estimation et démarches.\"\n          actions={\n            <>\n              <Button variant=\"outline\">Comparer</Button>\n              <Button>Contacter un agent</Button>\n            </>\n          }\n        />\n        <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n          <Card>\n            <CardHeader>\n              <CardTitle>Budget</CardTitle>\n              <CardDescription>Enveloppe validée</CardDescription>\n            </CardHeader>\n            <CardContent className=\"tv-num text-2xl font-semibold\">2 450 000 MAD</CardContent>\n          </Card>\n          <Card>\n            <CardHeader>\n              <CardTitle>Surface</CardTitle>\n              <CardDescription>Surface habitable</CardDescription>\n            </CardHeader>\n            <CardContent className=\"tv-num text-2xl font-semibold\">96 m²</CardContent>\n          </Card>\n          <Card>\n            <CardHeader>\n              <CardTitle>Confiance</CardTitle>\n              <CardDescription>Qualité des données</CardDescription>\n            </CardHeader>\n            <CardContent className=\"text-2xl font-semibold\">Élevée</CardContent>\n          </Card>\n        </div>\n      </main>\n    </div>\n  </div>\n);"
+        }
+      ],
+      "import": "import {\n  Breadcrumbs,\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n  PageHeader,\n  Sidebar,\n  Topbar,\n} from '@tivela/design';\nimport { LayoutDashboard, Map, Search, Settings } from 'lucide-react';"
+    },
+    "fondations-button": {
+      "id": "fondations-button",
+      "path": "./stories/button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "fondations-button--variantes",
+          "name": "Variantes",
+          "snippet": "const Variantes = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button>Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"outline\">Outline</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n    <Button variant=\"danger\">Danger</Button>\n    <Button variant=\"link\">Link</Button>\n  </div>\n);"
+        },
+        {
+          "id": "fondations-button--tailles",
+          "name": "Tailles",
+          "snippet": "const Tailles = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button size=\"sm\">Small</Button>\n    <Button size=\"md\">Medium</Button>\n    <Button size=\"lg\">Large</Button>\n    <Button size=\"icon\" aria-label=\"Réglages\">\n      ⚙\n    </Button>\n  </div>\n);"
+        },
+        {
+          "id": "fondations-button--chargement",
+          "name": "Chargement",
+          "snippet": "const Chargement = () => (\n  <div className=\"flex flex-wrap items-center gap-3\">\n    <Button loading>Enregistrement…</Button>\n    <Button variant=\"outline\" disabled>\n      Indisponible\n    </Button>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button } from '@tivela/design';"
+    },
+    "fondations-card": {
+      "id": "fondations-card",
+      "path": "./stories/card.stories.tsx",
+      "name": "Card",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "fondations-card--fiche",
+          "name": "Fiche",
+          "snippet": "const Fiche = () => (\n  <Card className=\"w-96\">\n    <CardHeader>\n      <div className=\"flex items-center justify-between gap-2\">\n        <CardTitle>Villa — Palmier, Casablanca</CardTitle>\n        <Badge variant=\"success\">Vérifié</Badge>\n      </div>\n      <CardDescription>4 chambres · 280 m² · jardin 120 m²</CardDescription>\n    </CardHeader>\n    <CardContent className=\"flex items-end justify-between gap-4\">\n      <div>\n        <p className=\"text-xs text-muted-foreground\">Prix affiché</p>\n        <p className=\"tv-num text-2xl font-semibold\">4 850 000 MAD</p>\n      </div>\n      <p className=\"text-right text-xs text-muted-foreground\">\n        Soit 17 321 MAD/m²\n        <br />\n        T4 2025\n      </p>\n    </CardContent>\n    <CardFooter className=\"justify-between\">\n      <span className=\"text-xs text-muted-foreground\">Réf. TIV-1042</span>\n      <Button size=\"sm\">Contacter</Button>\n    </CardFooter>\n  </Card>\n);"
+        }
+      ],
+      "import": "import {\n  Badge,\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@tivela/design';"
+    },
+    "données-charts": {
+      "id": "données-charts",
+      "path": "./stories/charts.stories.tsx",
+      "name": "ChartFrame",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "données-charts--evolution-prix",
+          "name": "Evolution Prix",
+          "snippet": "const EvolutionPrix = () => (\n  <div className=\"w-[760px]\">\n    <ChartFrame\n      title=\"Prix moyen au m² — Casablanca\"\n      subtitle=\"Appartements, toutes surfaces\"\n      actions={<PeriodControl options={periods} value=\"12m\" onValueChange={() => {}} />}\n      legend={\n        <Legend\n          items={[\n            { label: \"Prix moyen constaté\", color: \"var(--accent)\" },\n            { label: \"Estimation\", color: \"var(--accent-2)\", dashed: true },\n          ]}\n        />\n      }\n      note={\n        <div className=\"flex flex-wrap items-center justify-between gap-2\">\n          <DataSourceNote kind=\"real\" period=\"T4 2025\" source=\"ANSA et déclarations\" />\n          <span className=\"text-xs\">Série en pointillé : modèle Tivela, intervalle ±3,2 %.</span>\n        </div>\n      }\n    >\n      <TivelaLineChart\n        data={priceData}\n        xKey=\"period\"\n        series={[\n          { key: \"prix\", label: \"Prix moyen\" },\n          { key: \"estimation\", label: \"Estimation\", dashed: true },\n        ]}\n        valueFormatter={(value) => formatMAD(value)}\n      />\n    </ChartFrame>\n  </div>\n);"
+        },
+        {
+          "id": "données-charts--volumes-par-ville",
+          "name": "Volumes Par Ville",
+          "snippet": "const VolumesParVille = () => (\n  <div className=\"w-[760px]\">\n    <ChartFrame\n      title=\"Transactions par ville\"\n      subtitle=\"Volume sur 12 mois\"\n      note={<DataSourceNote kind=\"estimated\" period=\"T4 2025\" source=\"Modèle Tivela\" />}\n    >\n      <TivelaBarChart data={volumeData} xKey=\"city\" series={[{ key: \"volume\", label: \"Transactions\" }]} />\n    </ChartFrame>\n  </div>\n);"
+        },
+        {
+          "id": "données-charts--chargement",
+          "name": "Chargement",
+          "snippet": "const Chargement = () => (\n  <div className=\"w-[760px]\">\n    <ChartFrame title=\"Prix moyen au m² — Casablanca\" loading />\n  </div>\n);"
+        }
+      ],
+      "import": "import {\n  ChartFrame,\n  DataSourceNote,\n  Legend,\n  PeriodControl,\n  TivelaBarChart,\n  TivelaLineChart,\n} from '@tivela/design';"
+    },
+    "données-datatable": {
+      "id": "données-datatable",
+      "path": "./stories/data-table.stories.tsx",
+      "name": "DataTable",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "données-datatable--with-selection",
+          "name": "With Selection",
+          "snippet": "function WithSelection() {\n  const [selected, setSelected] = React.useState<Array<string | number>>([\"TIV-1042\"]);\n  return (\n    <div className=\"w-[880px]\">\n      <DataTable\n        data={listings}\n        columns={columns}\n        rowKey={(row) => row.id}\n        selectable\n        selected={selected}\n        onSelectionChange={setSelected}\n        caption=\"Annonces immobilières\"\n      />\n      <p className=\"mt-3 text-xs text-muted-foreground\">{selected.length} ligne(s) sélectionnée(s).</p>\n    </div>\n  );\n}"
+        },
+        {
+          "id": "données-datatable--tri-et-selection",
+          "name": "Tri Et Selection",
+          "snippet": "const TriEtSelection = () => <WithSelection />;"
+        },
+        {
+          "id": "données-datatable--chargement",
+          "name": "Chargement",
+          "snippet": "const Chargement = () => (\n  <div className=\"w-[880px]\">\n    <DataTable data={[]} columns={columns} rowKey={(row) => row.id} loading />\n  </div>\n);"
+        },
+        {
+          "id": "données-datatable--vide",
+          "name": "Vide",
+          "snippet": "const Vide = () => (\n  <div className=\"w-[880px]\">\n    <DataTable\n      data={[]}\n      columns={columns}\n      rowKey={(row) => row.id}\n      emptyTitle=\"Aucune annonce dans cette zone\"\n      emptyDescription=\"Élargissez la zone de recherche ou modifiez les filtres.\"\n    />\n  </div>\n);"
+        }
+      ],
+      "import": "import { ConfidenceBadge, DataTable } from '@tivela/design';"
+    },
+    "documents-rapport-synthèse": {
+      "id": "documents-rapport-synthèse",
+      "path": "./stories/documents.stories.tsx",
+      "name": "Rapport&synthèse",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/documents.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./stories/documents.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { ReportPreview } from \"../src/components/documents/report-preview\";\nimport { SummaryTable } from \"../src/components/documents/summary-table\";\nimport { formatMAD, formatPercent } from \"../src/lib/format\";\n\nconst meta = {\n  title: \"Documents/Rapport & synthèse\",\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const ApercuRapport: Story = {\n  render: () => (\n    <ReportPreview\n      title=\"La note — trimestriel immobilier Casablanca\"\n      period={{ year: 2026, quarter: 4 }}\n      status=\"Publié\"\n      pages={14}\n      onDownload={() => {}}\n      sections={[\n        { title: \"Lecture du trimestre\", lines: \"Les prix casablancais marquent une pause : +0,8 % sur trois mois, après deux années d'accélération.\" },\n        { title: \"Zones sous surveillance\", lines: \"Californie et Gauthier ralentissent ; Maârif et Bourgogne tendent leurs loyers.\" },\n        { title: \"Méthode\", lines: \"17 118 observations croisées, trimestres pondérés, estimations signalées.\" },\n      ]}\n    />\n  ),\n};\n\nexport const SyntheseDunBien: Story = {\n  render: () => (\n    <div className=\"w-[440px]\">\n      <SummaryTable\n        title=\"Synthèse — appartement Californie\"\n        rows={[\n          { label: \"Prix affiché\", value: formatMAD(1_480_000), kind: \"real\" },\n          { label: \"Estimation Tivela\", value: formatMAD(1_390_000), kind: \"estimated\", note: \"Intervalle 1,32 M – 1,47 M MAD\" },\n          { label: \"Prix au m²\", value: \"15 400 MAD\", kind: \"real\" },\n          { label: \"Loyer potentiel mensuel\", value: formatMAD(8_200), kind: \"estimated\" },\n          { label: \"Rentabilité brute\", value: formatPercent(6.7), kind: \"estimated\" },\n          { label: \"Dernière transaction\", value: formatMAD(1_220_000), kind: \"real\", note: \"Juin 2022 · acte 2022-3391\" },\n        ]}\n        footer={<span className=\"text-xs text-muted-foreground\">Sources : ANRPI, annonces croisées 2026-T4 · estimations modèle Tivela v3</span>}\n      />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "documents-rapport-synthèse--apercu-rapport",
+          "name": "Apercu Rapport",
+          "snippet": "const ApercuRapport = () => (\n  <ReportPreview\n    title=\"La note — trimestriel immobilier Casablanca\"\n    period={{ year: 2026, quarter: 4 }}\n    status=\"Publié\"\n    pages={14}\n    onDownload={() => {}}\n    sections={[\n      { title: \"Lecture du trimestre\", lines: \"Les prix casablancais marquent une pause : +0,8 % sur trois mois, après deux années d'accélération.\" },\n      { title: \"Zones sous surveillance\", lines: \"Californie et Gauthier ralentissent ; Maârif et Bourgogne tendent leurs loyers.\" },\n      { title: \"Méthode\", lines: \"17 118 observations croisées, trimestres pondérés, estimations signalées.\" },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "documents-rapport-synthèse--synthese-dun-bien",
+          "name": "Synthese Dun Bien",
+          "snippet": "const SyntheseDunBien = () => (\n  <div className=\"w-[440px]\">\n    <SummaryTable\n      title=\"Synthèse — appartement Californie\"\n      rows={[\n        { label: \"Prix affiché\", value: formatMAD(1_480_000), kind: \"real\" },\n        { label: \"Estimation Tivela\", value: formatMAD(1_390_000), kind: \"estimated\", note: \"Intervalle 1,32 M – 1,47 M MAD\" },\n        { label: \"Prix au m²\", value: \"15 400 MAD\", kind: \"real\" },\n        { label: \"Loyer potentiel mensuel\", value: formatMAD(8_200), kind: \"estimated\" },\n        { label: \"Rentabilité brute\", value: formatPercent(6.7), kind: \"estimated\" },\n        { label: \"Dernière transaction\", value: formatMAD(1_220_000), kind: \"real\", note: \"Juin 2022 · acte 2022-3391\" },\n      ]}\n      footer={<span className=\"text-xs text-muted-foreground\">Sources : ANRPI, annonces croisées 2026-T4 · estimations modèle Tivela v3</span>}\n    />\n  </div>\n);"
+        }
+      ],
+      "import": "import { ReportPreview, SummaryTable } from '@tivela/design';"
+    },
+    "famille-familles": {
+      "id": "famille-familles",
+      "path": "./stories/families.stories.tsx",
+      "name": "Familles",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/families.stories.tsx: (16:0)\n> 16 | const meta = {\n     | ^\n\n./stories/families.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { TIVELA_THEMES } from \"../src/themes/theme-provider\";\nimport { Button } from \"../src/components/ui/button\";\nimport { Badge } from \"../src/components/ui/badge\";\nimport { Card, CardContent } from \"../src/components/ui/card\";\n\nconst labels: Record<(typeof TIVELA_THEMES)[number], string> = {\n  vitrine: \"Vitrine\",\n  mre: \"MRE\",\n  invest: \"Invest\",\n  pro: \"Pro\",\n  auth: \"Auth\",\n  studio: \"Studio\",\n};\n\nconst meta = {\n  title: \"Famille/Familles\",\n  parameters: { layout: \"fullscreen\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Galerie: Story = {\n  render: () => (\n    <div className=\"space-y-6 p-8\">\n      <header className=\"max-w-3xl\">\n        <p className=\"text-xs font-medium uppercase tracking-wide text-muted-foreground\">\n          Tivela Design System\n        </p>\n        <h1 className=\"tv-display mt-1 text-4xl\">Une famille, six personnalités</h1>\n        <p className=\"mt-3 text-sm text-muted-foreground\">\n          Mêmes fondations, mêmes composants, mêmes conventions de données. Seuls l'accent, la densité et\n          la voix changent. Voici la preuve visuelle : chaque carte ci-dessous est thémée par data-theme.\n        </p>\n      </header>\n      <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n        {TIVELA_THEMES.map((theme) => (\n          <div key={theme} data-theme={theme} className=\"rounded-xl border border-border bg-background p-5 shadow-xs\">\n            <p className=\"text-xs font-medium uppercase tracking-wide text-muted-foreground\">{labels[theme]}</p>\n            <h2 className=\"tv-display mt-1 text-2xl text-foreground\">Titre {labels[theme]}</h2>\n            <p className=\"mt-2 text-sm text-muted-foreground\">\n              Même squelette, autre personnalité : l'accent et le papier changent, la famille reste\n              reconnaissable.\n            </p>\n            <div className=\"mt-4 flex flex-wrap items-center gap-2\">\n              <Button size=\"sm\" variant=\"primary\">\n                Action\n              </Button>\n              <Badge variant=\"default\">Badge</Badge>\n              <span className=\"ml-auto tv-num text-xs text-muted-foreground\">14 690 MAD/m²</span>\n            </div>\n          </div>\n        ))}\n      </div>\n      <Card>\n        <CardContent className=\"pt-5\">\n          <p className=\"text-xs text-muted-foreground\">\n            Le même composant Button est rendu six fois. Il lit uniquement les variables CSS du thème : aucune\n            variante par produit, aucune fourche de code.\n          </p>\n        </CardContent>\n      </Card>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "famille-familles--galerie",
+          "name": "Galerie",
+          "snippet": "const Galerie = () => (\n  <div className=\"space-y-6 p-8\">\n    <header className=\"max-w-3xl\">\n      <p className=\"text-xs font-medium uppercase tracking-wide text-muted-foreground\">\n        Tivela Design System\n      </p>\n      <h1 className=\"tv-display mt-1 text-4xl\">Une famille, six personnalités</h1>\n      <p className=\"mt-3 text-sm text-muted-foreground\">\n        Mêmes fondations, mêmes composants, mêmes conventions de données. Seuls l'accent, la densité et\n        la voix changent. Voici la preuve visuelle : chaque carte ci-dessous est thémée par data-theme.\n      </p>\n    </header>\n    <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n      {TIVELA_THEMES.map((theme) => (\n        <div key={theme} data-theme={theme} className=\"rounded-xl border border-border bg-background p-5 shadow-xs\">\n          <p className=\"text-xs font-medium uppercase tracking-wide text-muted-foreground\">{labels[theme]}</p>\n          <h2 className=\"tv-display mt-1 text-2xl text-foreground\">Titre {labels[theme]}</h2>\n          <p className=\"mt-2 text-sm text-muted-foreground\">\n            Même squelette, autre personnalité : l'accent et le papier changent, la famille reste\n            reconnaissable.\n          </p>\n          <div className=\"mt-4 flex flex-wrap items-center gap-2\">\n            <Button size=\"sm\" variant=\"primary\">\n              Action\n            </Button>\n            <Badge variant=\"default\">Badge</Badge>\n            <span className=\"ml-auto tv-num text-xs text-muted-foreground\">14 690 MAD/m²</span>\n          </div>\n        </div>\n      ))}\n    </div>\n    <Card>\n      <CardContent className=\"pt-5\">\n        <p className=\"text-xs text-muted-foreground\">\n          Le même composant Button est rendu six fois. Il lit uniquement les variables CSS du thème : aucune\n          variante par produit, aucune fourche de code.\n        </p>\n      </CardContent>\n    </Card>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Badge, Button, Card, CardContent } from '@tivela/design';"
+    },
+    "feedback-toast-confirmation-erreur": {
+      "id": "feedback-toast-confirmation-erreur",
+      "path": "./stories/feedback.stories.tsx",
+      "name": "Toast,confirmation,erreur",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/feedback.stories.tsx: (8:0)\n> 8 | const meta = {\n    | ^\n\n./stories/feedback.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { useState } from \"react\";\nimport { ToastProvider, useToast } from \"../src/components/feedback/toast\";\nimport { ConfirmDialog } from \"../src/components/feedback/confirm-dialog\";\nimport { ErrorState } from \"../src/components/feedback/error-state\";\nimport { Button } from \"../src/components/ui/button\";\n\nconst meta = {\n  title: \"Feedback/Toast, confirmation, erreur\",\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nfunction ToastPlayground() {\n  const { toast } = useToast();\n  return (\n    <div className=\"flex flex-wrap gap-3\">\n      <Button\n        variant=\"primary\"\n        size=\"sm\"\n        onClick={() => toast({ tone: \"success\", title: \"Dossier mis à jour\", description: \"La zone Gauthier est confirmée.\" })}\n      >\n        Succès\n      </Button>\n      <Button\n        variant=\"outline\"\n        size=\"sm\"\n        onClick={() => toast({ tone: \"warning\", title: \"Estimation fragile\", description: \"Moins de 8 comparables sur cette zone.\" })}\n      >\n        Avertissement\n      </Button>\n      <Button\n        variant=\"danger\"\n        size=\"sm\"\n        onClick={() => toast({ tone: \"error\", title: \"Import impossible\", description: \"Le fichier dépasse 10 Mo.\" })}\n      >\n        Erreur\n      </Button>\n      <Button\n        variant=\"ghost\"\n        size=\"sm\"\n        onClick={() => toast({ tone: \"info\", title: \"Nouvelle données\", description: \"236 zones suivies, 17 118 observations.\" })}\n      >\n        Info\n      </Button>\n    </div>\n  );\n}\n\nexport const Toasts: Story = {\n  render: () => (\n    <ToastProvider>\n      <ToastPlayground />\n    </ToastProvider>\n  ),\n};\n\nfunction ConfirmPlayground() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <Button variant=\"danger\" onClick={() => setOpen(true)}>\n        Retirer l'accès de l'agent\n      </Button>\n      <ConfirmDialog\n        open={open}\n        onOpenChange={setOpen}\n        destructive\n        title=\"Retirer l'accès de cet agent ?\"\n        description=\"Il perdra immédiatement l'accès au dossier n° 2026-0142. Cette action est réversible en le réinvitant.\"\n        confirmLabel=\"Retirer l'accès\"\n        onConfirm={() => {}}\n      />\n    </div>\n  );\n}\n\nexport const Confirmation: Story = {\n  render: () => <ConfirmPlayground />,\n};\n\nexport const Erreur: Story = {\n  render: () => (\n    <div className=\"w-[520px]\">\n      <ErrorState\n        title=\"Le classement n'a pas pu être recalculé\"\n        description=\"La source des transactions n'a pas répondu (code 504). Les derniers chiffres datent de ce matin.\"\n        onRetry={() => {}}\n      />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "feedback-toast-confirmation-erreur--toasts",
+          "name": "Toasts",
+          "snippet": "const Toasts = () => (\n  <ToastProvider>\n    <ToastPlayground />\n  </ToastProvider>\n);"
+        },
+        {
+          "id": "feedback-toast-confirmation-erreur--confirmation",
+          "name": "Confirmation",
+          "snippet": "const Confirmation = () => <ConfirmPlayground />;"
+        },
+        {
+          "id": "feedback-toast-confirmation-erreur--erreur",
+          "name": "Erreur",
+          "snippet": "const Erreur = () => (\n  <div className=\"w-[520px]\">\n    <ErrorState\n      title=\"Le classement n'a pas pu être recalculé\"\n      description=\"La source des transactions n'a pas répondu (code 504). Les derniers chiffres datent de ce matin.\"\n      onRetry={() => {}}\n    />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, ConfirmDialog, ErrorState, ToastProvider } from '@tivela/design';"
+    },
+    "formulaires-champs-famille": {
+      "id": "formulaires-champs-famille",
+      "path": "./stories/forms.stories.tsx",
+      "name": "Champsfamille",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/forms.stories.tsx: (8:0)\n> 8 | const meta = {\n    | ^\n\n./stories/forms.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { useState } from \"react\";\nimport { Field } from \"../src/components/forms/field\";\nimport { DateField } from \"../src/components/forms/date-field\";\nimport { UploadField, type UploadedFile } from \"../src/components/forms/upload\";\nimport { Button } from \"../src/components/ui/button\";\n\nconst meta = {\n  title: \"Formulaires/Champs famille\",\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nfunction EmailPlayground() {\n  const [value, setValue] = useState(\"amine@\");\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <Field\n        label=\"Adresse e-mail\"\n        type=\"email\"\n        placeholder=\"prenom@exemple.ma\"\n        value={value}\n        onChange={setValue}\n        hint=\"Le lien de connexion sera envoyé à cette adresse.\"\n      />\n      <Field\n        label=\"Adresse e-mail\"\n        type=\"email\"\n        value=\"amine@tivela\"\n        onChange={() => {}}\n        error=\"Cette adresse semble incomplète — il manque le domaine.\"\n      />\n      <Field label=\"Champ désactivé\" value=\"Non modifiable\" onChange={() => {}} disabled />\n    </div>\n  );\n}\n\nexport const ChampsTexte: Story = {\n  render: () => <EmailPlayground />,\n};\n\nfunction DatePlayground() {\n  const [value, setValue] = useState(\"2026-12-01\");\n  return (\n    <DateField\n      label=\"Date de visite\"\n      value={value}\n      onChange={setValue}\n      min=\"2026-12-15\"\n      max=\"2027-03-31\"\n      hint=\"Le créneau se confirme par e-mail sous 24 h.\"\n    />\n  );\n}\n\nexport const ChampDate: Story = {\n  render: () => <DatePlayground />,\n};\n\nfunction UploadPlayground() {\n  const [files, setFiles] = useState<UploadedFile[]>([\n    { id: \"f1\", name: \"acte-vente-2022.pdf\", size: 2_400_000 },\n  ]);\n  return (\n    <UploadField\n      label=\"Documents du bien\"\n      accept=\".pdf,.jpg,.png\"\n      files={files}\n      onFilesChange={setFiles}\n      hint=\"Acte, plan, photos — jusqu'à 5 fichiers, 10 Mo maximum chacun.\"\n    />\n  );\n}\n\nexport const DepotDeFichiers: Story = {\n  render: () => <UploadPlayground />,\n};\n\nexport const BoutonAvecChargement: Story = {\n  render: () => (\n    <div className=\"flex gap-3\">\n      <Button loading>Envoi du lien…</Button>\n      <Button variant=\"secondary\" loading>\n        Calcul en cours…\n      </Button>\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "formulaires-champs-famille--champs-texte",
+          "name": "Champs Texte",
+          "snippet": "const ChampsTexte = () => <EmailPlayground />;"
+        },
+        {
+          "id": "formulaires-champs-famille--champ-date",
+          "name": "Champ Date",
+          "snippet": "const ChampDate = () => <DatePlayground />;"
+        },
+        {
+          "id": "formulaires-champs-famille--depot-de-fichiers",
+          "name": "Depot De Fichiers",
+          "snippet": "const DepotDeFichiers = () => <UploadPlayground />;"
+        },
+        {
+          "id": "formulaires-champs-famille--bouton-avec-chargement",
+          "name": "Bouton Avec Chargement",
+          "snippet": "const BoutonAvecChargement = () => (\n  <div className=\"flex gap-3\">\n    <Button loading>Envoi du lien…</Button>\n    <Button variant=\"secondary\" loading>\n      Calcul en cours…\n    </Button>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Button, DateField, Field, UploadField } from '@tivela/design';"
+    },
+    "géographie-zonemap": {
+      "id": "géographie-zonemap",
+      "path": "./stories/geography.stories.tsx",
+      "name": "ZoneMap",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "géographie-zonemap--prix-casablanca",
+          "name": "Prix Casablanca",
+          "snippet": "const PrixCasablanca = () => (\n  <div className=\"w-[560px]\">\n    <ZoneMap\n      caption=\"Prix moyen au m² — Casablanca, littoral\"\n      zones={ZONES}\n      markers={[\n        { id: \"m1\", label: \"Tivela HQ\", x: 50, y: 18 },\n      ]}\n      format={(value) => formatNumber(value)}\n      unit=\"MAD/m²\"\n    />\n  </div>\n);"
+        }
+      ],
+      "import": "import { ZoneMap } from '@tivela/design';"
+    },
+    "intelligence-score-kpi": {
+      "id": "intelligence-score-kpi",
+      "path": "./stories/intelligence.stories.tsx",
+      "name": "Score&KPI",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "intelligence-score-kpi--score-explicable",
+          "name": "Score Explicable",
+          "snippet": "const ScoreExplicable = () => (\n  <Score\n    value={72}\n    label=\"Zone Gauthier — potentiel de valorisation\"\n    confidence=\"medium\"\n    factors={[\n      { label: \"Prix au m² sous la moyenne de la zone\", contribution: 18, detail: \"Le bien est négocié 9 % sous la médiane de la zone sur 24 mois.\" },\n      { label: \"Projets à proximité (TP)\", contribution: 12, detail: \"Deux stations de tramway livrées en 2027 à moins de 700 m.\" },\n      { label: \"Ancienneté du bien\", contribution: -6, detail: \"Construction de 1996 : charges de rénovation probables.\" },\n      { label: \"Volume de transactions\", contribution: -4, detail: \"Volume faible : peu d'historique pour confirmer la tendance.\" },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "intelligence-score-kpi--indicateurs-vigilants",
+          "name": "Indicateurs Vigilants",
+          "snippet": "const IndicateursVigilants = () => (\n  <div className=\"flex w-[640px] flex-col gap-6\">\n    <div className=\"grid grid-cols-2 gap-6\">\n      <Kpi\n        label=\"Tension locative · Gauthier\"\n        value={formatPercent(81, { decimals: 0 })}\n        trend={3.2}\n        trendLabel=\"12 mois\"\n      />\n      <Kpi\n        label=\"Délai de vente moyen\"\n        value=\"64 jours\"\n        trend={-8.1}\n        trendLabel=\"12 mois\"\n        alertLevel=\"warning\"\n        alertLabel=\"Seuil attentif\"\n      />\n    </div>\n    <Alert tone=\"warning\" title=\"Zone sous surveillance : Maârif\">\n      Le volume de transactions a baissé de 21 % sur deux trimestres. Les estimations de prix sur\n      cette zone sont marquées « confiance moyenne ».\n    </Alert>\n    <Alert\n      tone=\"danger\"\n      title=\"Écart de prix détecté\"\n      action={<span className=\"text-sm font-medium text-danger underline underline-offset-4\">Voir le détail de la comparaison</span>}\n    >\n      Une annonce du quartier s'écarte de +38 % de la médiane confirmée. Possible erreur de saisie.\n    </Alert>\n  </div>\n);"
+        }
+      ],
+      "import": "import { Alert, Kpi, Score } from '@tivela/design';"
+    },
+    "mouvement-les-20-gestes": {
+      "id": "mouvement-les-20-gestes",
+      "path": "./stories/motion.stories.tsx",
+      "name": "Les20gestes",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/motion.stories.tsx: (30:0)\n> 30 | const meta = {\n     | ^\n\n./stories/motion.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { useState } from \"react\";\nimport { ArrowRight, Bookmark, BookmarkPlus, Download, Share2, Sparkles } from \"lucide-react\";\nimport { CountUp } from \"../src/components/motion/count-up\";\nimport { TiltCard } from \"../src/components/motion/tilt-card\";\nimport { TextSwap } from \"../src/components/motion/text-swap\";\nimport { ConfettiBurst } from \"../src/components/motion/confetti-burst\";\nimport { LikeButton } from \"../src/components/motion/like-button\";\nimport { CheckButton } from \"../src/components/motion/check-button\";\nimport { LearnMore } from \"../src/components/motion/learn-more\";\nimport { IconSwap } from \"../src/components/motion/icon-swap\";\nimport { AvatarGroup } from \"../src/components/motion/avatar-group\";\nimport { CardStack } from \"../src/components/motion/card-stack\";\nimport { GooeyMenu } from \"../src/components/motion/gooey-menu\";\nimport { TextReveal, ShimmerText } from \"../src/components/motion/text-reveal\";\nimport { ToastProvider, useToast } from \"../src/components/feedback/toast\";\nimport { ErrorState } from \"../src/components/feedback/error-state\";\nimport { Field } from \"../src/components/forms/field\";\nimport { Skeleton } from \"../src/components/ui/skeleton\";\nimport { Avatar, AvatarFallback } from \"../src/components/ui/avatar\";\nimport { Button } from \"../src/components/ui/button\";\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n} from \"../src/components/ui/dropdown-menu\";\nimport { formatMAD } from \"../src/lib/format\";\n\nconst meta = {\n  title: \"Mouvement/Les 20 gestes\",\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nfunction Gestures() {\n  return (\n    <ToastProvider>\n      <GesturesContent />\n    </ToastProvider>\n  );\n}\n\nfunction GesturesContent() {\n  const [zone, setZone] = useState(\"Gauthier\");\n  const [confetti, setConfetti] = useState(false);\n  const [checked, setChecked] = useState(false);\n  const [loading, setLoading] = useState(true);\n  const [likeCount, setLikeCount] = useState(128);\n  const { toast } = useToast();\n\n  return (\n    <div className=\"grid w-[880px] grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2\">\n        {/* 1 */}\n        <GestureSlot number={1} name=\"3D tilt\">\n          <TiltCard className=\"w-56\">\n            <div className=\"flex h-24 items-center justify-center rounded-xl border border-border bg-card shadow-sm\">\n              <span className=\"text-sm font-medium\">La carte suit la main</span>\n            </div>\n          </TiltCard>\n        </GestureSlot>\n\n        {/* 2 */}\n        <GestureSlot number={2} name=\"Number pop-in\">\n          <span className=\"text-3xl font-semibold\">\n            <CountUp value={1_480_000} duration={1200} format={(v) => formatMAD(v)} />\n          </span>\n        </GestureSlot>\n\n        {/* 3 */}\n        <GestureSlot number={3} name=\"Text state swap\">\n          <span className=\"text-lg font-medium\">\n            Zone : <TextSwap value={zone} className=\"text-accent\" />\n          </span>\n          <div className=\"mt-2 flex gap-2\">\n            {[\"Gauthier\", \"Californie\", \"Maârif\"].map((option) => (\n              <Button key={option} variant=\"secondary\" size=\"sm\" onClick={() => setZone(option)}>\n                {option}\n              </Button>\n            ))}\n          </div>\n        </GestureSlot>\n\n        {/* 4 */}\n        <GestureSlot number={4} name=\"Confetti burst\">\n          <div className=\"relative\">\n            <Button\n              variant=\"primary\"\n              onClick={() => {\n                setConfetti(false);\n                requestAnimationFrame(() => setConfetti(true));\n              }}\n            >\n              <Sparkles aria-hidden />\n              Valider le dossier\n            </Button>\n            <ConfettiBurst active={confetti} />\n          </div>\n        </GestureSlot>\n\n        {/* 5 */}\n        <GestureSlot number={5} name=\"Gooey plus reveal\">\n          <div className=\"flex h-40 items-end justify-center\">\n            <GooeyMenu\n              actions={[\n                { id: \"share\", label: \"Partager\", icon: <Share2 className=\"size-4\" />, onClick: () => {} },\n                { id: \"save\", label: \"Enregistrer\", icon: <Download className=\"size-4\" />, onClick: () => {} },\n              ]}\n            />\n          </div>\n        </GestureSlot>\n\n        {/* 6 */}\n        <GestureSlot number={6} name=\"Icon swap\">\n          <span className=\"text-sm text-muted-foreground\">\n            <IconSwap icon={<Bookmark className=\"size-4\" />} iconHover={<BookmarkPlus className=\"size-4\" />}>\n              <span className=\"font-medium text-foreground\">Suivre la zone</span>\n            </IconSwap>\n          </span>\n        </GestureSlot>\n\n        {/* 7 */}\n        <GestureSlot number={7} name=\"Success check\">\n          <div className=\"flex items-center gap-3\">\n            <button\n              type=\"button\"\n              onClick={() => setChecked(false)}\n              className=\"flex size-11 cursor-pointer items-center justify-center rounded-full\"\n              aria-label=\"Relancer le geste\"\n            >\n              {checked ? (\n                <svg viewBox=\"0 0 24 24\" className=\"size-8\" fill=\"none\">\n                  <circle cx=\"12\" cy=\"12\" r=\"10\" stroke=\"var(--success)\" strokeWidth=\"1.6\" className=\"tv-success-circle\" />\n                  <path\n                    d=\"M8 12.5 10.8 15.2 16 9.5\"\n                    stroke=\"var(--success)\"\n                    strokeWidth=\"1.8\"\n                    strokeLinecap=\"round\"\n                    strokeLinejoin=\"round\"\n                    className=\"tv-check\"\n                  />\n                </svg>\n              ) : (\n                <span className=\"text-sm text-muted-foreground underline underline-offset-4\">Marquer comme envoyé</span>\n              )}\n            </button>\n            <Button\n              variant=\"secondary\"\n              size=\"sm\"\n              onClick={() => setChecked(true)}\n              disabled={checked}\n            >\n              Simuler l'envoi\n            </Button>\n          </div>\n        </GestureSlot>\n\n        {/* 8 */}\n        <GestureSlot number={8} name=\"Avatar group hover\">\n          <AvatarGroup label=\"4 agents suivent ce dossier\">\n            <Avatar><AvatarFallback>YB</AvatarFallback></Avatar>\n            <Avatar><AvatarFallback>KM</AvatarFallback></Avatar>\n            <Avatar><AvatarFallback>SL</AvatarFallback></Avatar>\n            <Avatar><AvatarFallback>+2</AvatarFallback></Avatar>\n          </AvatarGroup>\n        </GestureSlot>\n\n        {/* 9 */}\n        <GestureSlot number={9} name=\"Card stack hover\">\n          <CardStack\n            behind={[\n              <div key=\"b1\" className=\"flex h-24 w-44 items-center justify-center text-xs text-muted-foreground\">\n                Rapport 2026-T3\n              </div>,\n              <div key=\"b2\" className=\"flex h-24 w-44 items-center justify-center text-xs text-muted-foreground\">\n                Rapport 2026-T2\n              </div>,\n            ]}\n          >\n            <div className=\"flex h-24 w-44 items-center justify-center rounded-xl border border-border bg-card text-sm font-medium shadow-sm\">\n              Rapport 2026-T4\n            </div>\n          </CardStack>\n        </GestureSlot>\n\n        {/* 10 */}\n        <GestureSlot number={10} name=\"Error state shake\">\n          <div className=\"w-80\">\n            <ErrorState title=\"Chargement impossible\" description=\"Le classement n'a pas répondu.\" onRetry={() => {}} />\n          </div>\n        </GestureSlot>\n\n        {/* 11 */}\n        <GestureSlot number={11} name=\"Input clear · dissolve\">\n          <DemoField />\n        </GestureSlot>\n\n        {/* 12 */}\n        <GestureSlot number={12} name=\"Skeleton & reveal\">\n          <div className=\"flex w-64 flex-col gap-2\">\n            {loading ? (\n              <>\n                <Skeleton className=\"h-5 w-3/4\" />\n                <Skeleton className=\"h-4 w-full\" />\n                <Skeleton className=\"h-4 w-5/6\" />\n              </>\n            ) : (\n              <div className=\"tv-reveal flex flex-col gap-1\">\n                <p className=\"text-sm font-semibold\">Zone Gauthier — prix moyen</p>\n                <p className=\"tv-num text-sm\">14 500 MAD/m²</p>\n                <p className=\"text-xs text-muted-foreground\">Données réelles · T4 2026</p>\n              </div>\n            )}\n            <Button variant=\"ghost\" size=\"sm\" onClick={() => setLoading(!loading)}>\n              {loading ? \"Révéler\" : \"Recharger\"}\n            </Button>\n          </div>\n        </GestureSlot>\n\n        {/* 13 */}\n        <GestureSlot number={13} name=\"Text reveal\">\n          <TextReveal\n            as=\"h2\"\n            className=\"font-semibold\"\n            lines={[\"La donnée immobilière\", \"que le Maroc attendait.\"]}\n          />\n        </GestureSlot>\n\n        {/* 14 */}\n        <GestureSlot number={14} name=\"Shimmer text\">\n          <span className=\"text-lg\">\n            <ShimmerText>Recalcul des 236 zones…</ShimmerText>\n          </span>\n        </GestureSlot>\n\n        {/* 15 */}\n        <GestureSlot number={15} name=\"Organic shimmer\">\n          <div className=\"tv-organic flex h-24 w-56 items-center justify-center rounded-xl border border-border\">\n            <span className=\"text-sm text-muted-foreground\">Une lumière qui habite, qui stroboscope pas</span>\n          </div>\n        </GestureSlot>\n\n        {/* 16 */}\n        <GestureSlot number={16} name=\"Dropdown morph\">\n          <DemoDropdown />\n        </GestureSlot>\n\n        {/* 17 */}\n        <GestureSlot number={17} name=\"Toast open/close\">\n          <div className=\"flex gap-2\">\n            <Button\n              variant=\"primary\"\n              size=\"sm\"\n              onClick={() => toast({ tone: \"success\", title: \"Sélection enregistrée\", description: \"4 biens suivis dans Gauthier.\" })}\n            >\n              Toast succès\n            </Button>\n            <Button\n              variant=\"outline\"\n              size=\"sm\"\n              onClick={() => toast({ tone: \"error\", title: \"Fichier trop lourd\", description: \"Maximum 10 Mo.\" })}\n            >\n              Toast erreur\n            </Button>\n          </div>\n        </GestureSlot>\n\n        {/* 18 */}\n        <GestureSlot number={18} name=\"Like button\">\n          <LikeButton count={likeCount} onToggle={(liked) => setLikeCount((c) => c + (liked ? 1 : -1))} />\n        </GestureSlot>\n\n        {/* 19 */}\n        <GestureSlot number={19} name=\"Learn more hover\">\n          <LearnMore href=\"#\">Lire la méthode de calcul</LearnMore>\n        </GestureSlot>\n\n        {/* 20 */}\n        <GestureSlot number={20} name=\"Checkbox check\">\n          <div className=\"flex flex-col gap-2\">\n            <CheckButton label=\"Compromis reçu\" checked onCheckedChange={() => {}} />\n            <CheckButton label=\"Crédit pré-accordé\" onCheckedChange={() => {}} />\n            <CheckButton label=\"Relevé bancaire manquant\" error />\n          </div>\n        </GestureSlot>\n      </div>\n  );\n}\n\nfunction GestureSlot({ number, name, children }: { number: number; name: string; children: React.ReactNode }) {\n  return (\n    <figure className=\"flex flex-col gap-3\">\n      <figcaption className=\"flex items-baseline gap-2 border-b border-border pb-2\">\n        <span className=\"tv-num text-xs font-semibold text-accent\">{String(number).padStart(2, \"0\")}</span>\n        <span className=\"text-sm font-medium\">{name}</span>\n      </figcaption>\n      <div className=\"flex min-h-24 flex-wrap items-center justify-start\">{children}</div>\n    </figure>\n  );\n}\n\nfunction DemoField() {\n  const [value, setValue] = useState(\"Gauthier, Casablanca\");\n  return <Field label=\"Zone\" value={value} onChange={setValue} />;\n}\n\nfunction DemoDropdown() {\n  const [label, setLabel] = useState(\"T4 2026\");\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger asChild>\n        <Button variant=\"outline\" size=\"sm\">\n          {label}\n          <ArrowRight className=\"rotate-90\" aria-hidden />\n        </Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent align=\"end\" className=\"tv-menu-morph\">\n        {[\"T4 2026\", \"T3 2026\", \"T2 2026\"].map((option) => (\n          <DropdownMenuItem key={option} onClick={() => setLabel(option)}>\n            {option}\n          </DropdownMenuItem>\n        ))}\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n\nexport const VingtGestes: Story = {\n  render: () => <Gestures />,\n};\n"
+      },
+      "stories": [
+        {
+          "id": "mouvement-les-20-gestes--vingt-gestes",
+          "name": "Vingt Gestes",
+          "snippet": "const VingtGestes = () => <Gestures />;"
+        }
+      ],
+      "import": "import { ArrowRight, Bookmark, BookmarkPlus, Download, Share2, Sparkles } from 'lucide-react';\nimport {\n  Avatar,\n  AvatarFallback,\n  AvatarGroup,\n  Button,\n  CardStack,\n  CheckButton,\n  ConfettiBurst,\n  CountUp,\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuItem,\n  DropdownMenuTrigger,\n  ErrorState,\n  Field,\n  GooeyMenu,\n  IconSwap,\n  LearnMore,\n  LikeButton,\n  ShimmerText,\n  Skeleton,\n  TextReveal,\n  TextSwap,\n  TiltCard,\n  ToastProvider,\n} from '@tivela/design';"
+    },
+    "property-fiche-historique": {
+      "id": "property-fiche-historique",
+      "path": "./stories/property.stories.tsx",
+      "name": "Fiche&historique",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/property.stories.tsx: (6:0)\n> 6 | const meta = {\n    | ^\n\n./stories/property.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { PropertyCard } from \"../src/components/property/property-card\";\nimport { PropertyHistory } from \"../src/components/property/property-history\";\nimport { Badge } from \"../src/components/ui/badge\";\n\nconst meta = {\n  title: \"Property/Fiche & historique\",\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nexport const FicheDeBien: Story = {\n  render: () => (\n    <div className=\"w-[340px]\">\n      <PropertyCard\n        title=\"Appartement 3 chambres — résidence fermée\"\n        location=\"Californie · Casablanca\"\n        price={1_480_000}\n        surface={96}\n        rooms={3}\n        bathrooms={2}\n        badge={<Badge>Score 82</Badge>}\n        media={\n          <div className=\"size-full\" style={{ background: \"linear-gradient(160deg, var(--accent-soft), var(--muted) 70%)\" }} />\n        }\n        specs={[\n          { label: \"Étage\", value: \"3/6\" },\n          { label: \"Ascenseur\", value: \"Oui\" },\n          { label: \"Terrasse\", value: \"12 m²\" },\n          { label: \"Parking\", value: \"1 place\" },\n        ]}\n      />\n    </div>\n  ),\n};\n\nexport const EstimationHonnete: Story = {\n  render: () => (\n    <div className=\"w-[340px]\">\n      <PropertyCard\n        title=\"Riad à restaurer — médina\"\n        location=\"Ancienne médina · Marrakech\"\n        price={2_900_000}\n        priceKind=\"estimated\"\n        surface={210}\n        rooms={6}\n        bathrooms={3}\n      />\n    </div>\n  ),\n};\n\nexport const Historique: Story = {\n  render: () => (\n    <div className=\"w-[420px]\">\n      <PropertyHistory\n        events={[\n          { id: \"1\", date: \"2025-11-14\", kind: \"listing\", label: \"Mise en vente à 1 550 000 MAD\", amount: 1_550_000, detail: \"Annonce agence · 92 jours\" },\n          { id: \"2\", date: \"2024-06-02\", kind: \"estimate\", label: \"Estimation Tivela révisée\", amount: 1_610_000, amountKind: \"estimated\", detail: \"Après 14 transactions comparables dans la zone\" },\n          { id: \"3\", date: \"2023-09-19\", kind: \"transaction\", label: \"Vente constatée\", amount: 1_395_000, detail: \"Acte 2023-4471\" },\n          { id: \"4\", date: \"2018-03-05\", kind: \"transaction\", label: \"Vente constatée\", amount: 890_000, detail: \"Acte 2018-1204\" },\n        ]}\n      />\n    </div>\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "property-fiche-historique--fiche-de-bien",
+          "name": "Fiche De Bien",
+          "snippet": "const FicheDeBien = () => (\n  <div className=\"w-[340px]\">\n    <PropertyCard\n      title=\"Appartement 3 chambres — résidence fermée\"\n      location=\"Californie · Casablanca\"\n      price={1_480_000}\n      surface={96}\n      rooms={3}\n      bathrooms={2}\n      badge={<Badge>Score 82</Badge>}\n      media={\n        <div className=\"size-full\" style={{ background: \"linear-gradient(160deg, var(--accent-soft), var(--muted) 70%)\" }} />\n      }\n      specs={[\n        { label: \"Étage\", value: \"3/6\" },\n        { label: \"Ascenseur\", value: \"Oui\" },\n        { label: \"Terrasse\", value: \"12 m²\" },\n        { label: \"Parking\", value: \"1 place\" },\n      ]}\n    />\n  </div>\n);"
+        },
+        {
+          "id": "property-fiche-historique--estimation-honnete",
+          "name": "Estimation Honnete",
+          "snippet": "const EstimationHonnete = () => (\n  <div className=\"w-[340px]\">\n    <PropertyCard\n      title=\"Riad à restaurer — médina\"\n      location=\"Ancienne médina · Marrakech\"\n      price={2_900_000}\n      priceKind=\"estimated\"\n      surface={210}\n      rooms={6}\n      bathrooms={3}\n    />\n  </div>\n);"
+        },
+        {
+          "id": "property-fiche-historique--historique",
+          "name": "Historique",
+          "snippet": "const Historique = () => (\n  <div className=\"w-[420px]\">\n    <PropertyHistory\n      events={[\n        { id: \"1\", date: \"2025-11-14\", kind: \"listing\", label: \"Mise en vente à 1 550 000 MAD\", amount: 1_550_000, detail: \"Annonce agence · 92 jours\" },\n        { id: \"2\", date: \"2024-06-02\", kind: \"estimate\", label: \"Estimation Tivela révisée\", amount: 1_610_000, amountKind: \"estimated\", detail: \"Après 14 transactions comparables dans la zone\" },\n        { id: \"3\", date: \"2023-09-19\", kind: \"transaction\", label: \"Vente constatée\", amount: 1_395_000, detail: \"Acte 2023-4471\" },\n        { id: \"4\", date: \"2018-03-05\", kind: \"transaction\", label: \"Vente constatée\", amount: 890_000, detail: \"Acte 2018-1204\" },\n      ]}\n    />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Badge, PropertyCard, PropertyHistory } from '@tivela/design';"
+    },
+    "données-stat": {
+      "id": "données-stat",
+      "path": "./stories/stat.stories.tsx",
+      "name": "Stat",
+      "jsDocTags": {},
+      "error": {
+        "name": "react-docgen is not installed",
+        "message": "Builder docgen needs the `react-docgen` package, which is not installed. Storybook prints how to fix this when it starts."
+      },
+      "stories": [
+        {
+          "id": "données-stat--indicateurs",
+          "name": "Indicateurs",
+          "snippet": "const Indicateurs = () => (\n  <div className=\"grid w-[720px] grid-cols-1 gap-6 sm:grid-cols-3\">\n    <Stat\n      label=\"Prix moyen · Casablanca\"\n      value={formatMAD(14_500)}\n      unit=\"/m²\"\n      delta={{ value: 2.4, label: \"sur 12 mois\" }}\n      footnote=\"Données réelles · T4 2025\"\n    />\n    <Stat\n      label=\"Volume de transactions\"\n      value={formatMAD(1_240_000_000, { compact: true })}\n      delta={{ value: -3.1, label: \"sur 12 mois\" }}\n      footnote=\"Estimation · T4 2025\"\n    />\n    <Stat label=\"Tension du marché\" value={formatPercent(78, { decimals: 0 })} loading />\n  </div>\n);"
+        }
+      ],
+      "import": "import { Stat } from '@tivela/design';"
+    },
+    "workflow-étapes-tâches-historique": {
+      "id": "workflow-étapes-tâches-historique",
+      "path": "./stories/workflow.stories.tsx",
+      "name": "Étapes,tâches,historique",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nstories/workflow.stories.tsx: (8:0)\n> 8 | const meta = {\n    | ^\n\n./stories/workflow.stories.tsx:\nimport type { Meta, StoryObj } from \"@storybook/react-vite\";\nimport { useState } from \"react\";\nimport { Stepper } from \"../src/components/workflow/stepper\";\nimport { TaskList } from \"../src/components/workflow/task-list\";\nimport { Timeline } from \"../src/components/workflow/timeline\";\nimport { Avatar, AvatarFallback } from \"../src/components/ui/avatar\";\n\nconst meta = {\n  title: \"Workflow/Étapes, tâches, historique\",\n  parameters: { layout: \"centered\" },\n} satisfies Meta;\n\nexport default meta;\ntype Story = StoryObj;\n\nconst STEPS = [\n  { id: \"cible\", label: \"Zone ciblée\", description: \"Criteres figés\" },\n  { id: \"visite\", label: \"Visites\", description: \"3 biens prévus\" },\n  { id: \"offre\", label: \"Offre & négo\", description: \"Prix plancher fixé\" },\n  { id: \"acte\", label: \"Acte notarié\", description: \"Signe chez le notaire\" },\n];\n\nexport const DossierDAchat: Story = {\n  render: () => {\n    const [current, setCurrent] = useState(1);\n    return (\n      <div className=\"w-[760px]\">\n        <Stepper steps={STEPS} current={current} onStepClick={setCurrent} />\n      </div>\n    );\n  },\n};\n\nexport const DossierBloque: Story = {\n  render: () => (\n    <div className=\"w-[760px]\">\n      <Stepper steps={STEPS} current={2} errorAt={2} />\n    </div>\n  ),\n};\n\nexport const ChecklistDocuments: Story = {\n  render: () => {\n    const [tasks, setTasks] = useState([\n      { id: \"1\", label: \"Copie de la carte nationale\", done: true },\n      { id: \"2\", label: \"Attestation de travail\", done: true },\n      { id: \"3\", label: \"3 derniers bulletins de salaire\", done: false, due: \"2026-12-18\" },\n      { id: \"4\", label: \"Relevé bancaire — compte MRE\", done: false, due: \"2026-12-11\", meta: \"Échéance passée\" },\n    ]);\n    return (\n      <TaskList\n        title=\"Documents à fournir — dossier n° 2026-0142\"\n        tasks={tasks}\n        onToggle={(id, done) =>\n          setTasks((current) => current.map((task) => (task.id === id ? { ...task, done } : task)))\n        }\n      />\n    );\n  },\n};\n\nexport const JournalDuDossier: Story = {\n  render: () => (\n    <div className=\"w-[520px]\">\n      <Timeline\n        entries={[\n          { id: \"1\", at: \"2026-12-14T10:32:00Z\", actor: \"Yasmine B.\", action: \"a validé la zone ciblée\", detail: \"Gauthier, budget 1,2–1,4 M MAD\" },\n          { id: \"2\", at: \"2026-12-13T16:08:00Z\", actor: \"Agent Tivela\", action: \"a ajouté 3 biens à la sélection\" },\n          { id: \"3\", at: \"2026-12-12T09:15:00Z\", actor: \"Karim M.\", action: \"a ouvert le dossier\", detail: \"Mandat de recherche signé\" },\n        ]}\n      />\n    </div>\n  ),\n};\n\nexport const AvecProprietaires: Story = {\n  render: () => (\n    <TaskList\n      title=\"Lecture seule — dossier clôturé\"\n      readOnly\n      tasks={[\n        { id: \"1\", label: \"Compromis signé\", done: true, owner: <Avatar><AvatarFallback>KB</AvatarFallback></Avatar> },\n        { id: \"2\", label: \"Crédit accordé\", done: true, owner: <Avatar><AvatarFallback>SM</AvatarFallback></Avatar> },\n        { id: \"3\", label: \"Acte définitif\", done: false, due: \"2027-01-20\", owner: <Avatar><AvatarFallback>—</AvatarFallback></Avatar> },\n      ]}\n    />\n  ),\n};\n"
+      },
+      "stories": [
+        {
+          "id": "workflow-étapes-tâches-historique--dossier-d-achat",
+          "name": "Dossier D Achat",
+          "snippet": "const DossierDAchat = () => {\n  const [current, setCurrent] = useState(1);\n  return (\n    <div className=\"w-[760px]\">\n      <Stepper steps={STEPS} current={current} onStepClick={setCurrent} />\n    </div>\n  );\n};"
+        },
+        {
+          "id": "workflow-étapes-tâches-historique--dossier-bloque",
+          "name": "Dossier Bloque",
+          "snippet": "const DossierBloque = () => (\n  <div className=\"w-[760px]\">\n    <Stepper steps={STEPS} current={2} errorAt={2} />\n  </div>\n);"
+        },
+        {
+          "id": "workflow-étapes-tâches-historique--checklist-documents",
+          "name": "Checklist Documents",
+          "snippet": "const ChecklistDocuments = () => {\n  const [tasks, setTasks] = useState([\n    { id: \"1\", label: \"Copie de la carte nationale\", done: true },\n    { id: \"2\", label: \"Attestation de travail\", done: true },\n    { id: \"3\", label: \"3 derniers bulletins de salaire\", done: false, due: \"2026-12-18\" },\n    { id: \"4\", label: \"Relevé bancaire — compte MRE\", done: false, due: \"2026-12-11\", meta: \"Échéance passée\" },\n  ]);\n  return (\n    <TaskList\n      title=\"Documents à fournir — dossier n° 2026-0142\"\n      tasks={tasks}\n      onToggle={(id, done) =>\n        setTasks((current) => current.map((task) => (task.id === id ? { ...task, done } : task)))\n      }\n    />\n  );\n};"
+        },
+        {
+          "id": "workflow-étapes-tâches-historique--journal-du-dossier",
+          "name": "Journal Du Dossier",
+          "snippet": "const JournalDuDossier = () => (\n  <div className=\"w-[520px]\">\n    <Timeline\n      entries={[\n        { id: \"1\", at: \"2026-12-14T10:32:00Z\", actor: \"Yasmine B.\", action: \"a validé la zone ciblée\", detail: \"Gauthier, budget 1,2–1,4 M MAD\" },\n        { id: \"2\", at: \"2026-12-13T16:08:00Z\", actor: \"Agent Tivela\", action: \"a ajouté 3 biens à la sélection\" },\n        { id: \"3\", at: \"2026-12-12T09:15:00Z\", actor: \"Karim M.\", action: \"a ouvert le dossier\", detail: \"Mandat de recherche signé\" },\n      ]}\n    />\n  </div>\n);"
+        },
+        {
+          "id": "workflow-étapes-tâches-historique--avec-proprietaires",
+          "name": "Avec Proprietaires",
+          "snippet": "const AvecProprietaires = () => (\n  <TaskList\n    title=\"Lecture seule — dossier clôturé\"\n    readOnly\n    tasks={[\n      { id: \"1\", label: \"Compromis signé\", done: true, owner: <Avatar><AvatarFallback>KB</AvatarFallback></Avatar> },\n      { id: \"2\", label: \"Crédit accordé\", done: true, owner: <Avatar><AvatarFallback>SM</AvatarFallback></Avatar> },\n      { id: \"3\", label: \"Acte définitif\", done: false, due: \"2027-01-20\", owner: <Avatar><AvatarFallback>—</AvatarFallback></Avatar> },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { Avatar, AvatarFallback, Stepper, TaskList, Timeline } from '@tivela/design';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 144
+  }
+}

@@ -301,6 +301,220 @@ const itemDefs = [
     dependencies: ["recharts"],
     registryDependencies: ["line-chart", "utils", "format", "use-chart-palette"],
   },
+
+  /* --- Familles v2 : formulaires --- */
+  {
+    name: "field",
+    type: U,
+    title: "Field",
+    description: "Champ complet : label, aide, erreur (shake) et effacement doux (dissolve).",
+    files: ["src/components/forms/field.tsx"],
+    registryDependencies: ["input", "label", "utils", "motion"],
+  },
+  {
+    name: "date-field",
+    type: U,
+    title: "DateField",
+    description: "Champ date natif habillé famille, valeur lisible en clair dessous.",
+    files: ["src/components/forms/date-field.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["label", "format", "utils"],
+  },
+  {
+    name: "upload",
+    type: U,
+    title: "UploadField",
+    description: "Dépôt de fichiers : glisser-déposer, liste lisible, erreurs honnêtes.",
+    files: ["src/components/forms/upload.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["format", "utils"],
+  },
+
+  /* --- Familles v2 : feedback --- */
+  {
+    name: "toast",
+    type: U,
+    title: "Toast",
+    description: "Toast provider + useToast : entrée franche, sortie discrète, tons sémantiques.",
+    files: ["src/components/feedback/toast.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils", "motion"],
+  },
+  {
+    name: "confirm-dialog",
+    type: U,
+    title: "ConfirmDialog",
+    description: "Confirmation explicite avant toute action destructive.",
+    files: ["src/components/feedback/confirm-dialog.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["dialog", "button", "utils"],
+  },
+  {
+    name: "error-state",
+    type: U,
+    title: "ErrorState",
+    description: "Erreur avec shake : quelque chose a échoué, on le dit et on propose de réessayer.",
+    files: ["src/components/feedback/error-state.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "utils", "motion"],
+  },
+
+  /* --- Familles v2 : géographie --- */
+  {
+    name: "zone-map",
+    type: U,
+    title: "ZoneMap",
+    description: "Carte de zones SVG pure : choroplèthe, marqueurs, données manquantes hachurées, focusable.",
+    files: ["src/components/geography/zone-map.tsx"],
+    registryDependencies: ["format", "utils"],
+  },
+
+  /* --- Familles v2 : property --- */
+  {
+    name: "property-card",
+    type: U,
+    title: "PropertyCard",
+    description: "Fiche de bien : photo, prix MAD, caractéristiques, estimation signalée.",
+    files: ["src/components/property/property-card.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["badge", "data-source-note", "format", "utils"],
+  },
+  {
+    name: "property-history",
+    type: U,
+    title: "PropertyHistory",
+    description: "Historique d'un bien : transactions, annonces, estimations — chaque type se voit.",
+    files: ["src/components/property/property-history.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["badge", "format", "utils"],
+  },
+
+  /* --- Familles v2 : intelligence --- */
+  {
+    name: "score",
+    type: U,
+    title: "Score & Kpi",
+    description: "Score explicable (jauge + facteurs pondérés + confiance) et indicateur vigilant.",
+    files: ["src/components/intelligence/score.tsx"],
+    registryDependencies: ["confidence-badge", "format", "utils"],
+  },
+  {
+    name: "alert",
+    type: U,
+    title: "Alert",
+    description: "Alerte sémantique : ton, titre, explication, action — jamais une pub.",
+    files: ["src/components/intelligence/alert.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils", "motion"],
+  },
+
+  /* --- Familles v2 : workflow --- */
+  {
+    name: "stepper",
+    type: U,
+    title: "Stepper",
+    description: "Étapes d'un dossier : passé coché, présent accent, erreur danger + shake.",
+    files: ["src/components/workflow/stepper.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils", "motion"],
+  },
+  {
+    name: "task-list",
+    type: U,
+    title: "TaskList",
+    description: "Checklist du dossier : validation animée, échéances, responsables.",
+    files: ["src/components/workflow/task-list.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["check-button", "format", "utils"],
+  },
+  {
+    name: "timeline",
+    type: U,
+    title: "Timeline",
+    description: "Journal du dossier : qui, quand, quoi — sans trous ni fantômes.",
+    files: ["src/components/workflow/timeline.tsx"],
+    registryDependencies: ["format", "utils"],
+  },
+
+  /* --- Familles v2 : documents --- */
+  {
+    name: "report-preview",
+    type: U,
+    title: "ReportPreview",
+    description: "Aperçu de rapport avant le PDF : titre, période, sections, statut.",
+    files: ["src/components/documents/report-preview.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["button", "badge", "format", "utils"],
+  },
+  {
+    name: "summary-table",
+    type: U,
+    title: "SummaryTable",
+    description: "Tableau de synthèse : alignements famille, honnêteté ligne par ligne.",
+    files: ["src/components/documents/summary-table.tsx"],
+    registryDependencies: ["data-source-note", "utils"],
+  },
+
+  /* --- Familles v2 : motion, les 20 gestes --- */
+  {
+    name: "motion",
+    type: U,
+    title: "Motion — les 20 gestes",
+    description: "CSS des 20 gestes de la famille + composants : CountUp, TiltCard, TextSwap, ConfettiBurst, LikeButton, CheckButton, LearnMore, IconSwap, AvatarGroup, CardStack, GooeyMenu, TextReveal, ShimmerText.",
+    files: ["src/components/motion/count-up.tsx", "src/components/motion/tilt-card.tsx", "src/components/motion/text-swap.tsx", "src/components/motion/confetti-burst.tsx", "src/components/motion/like-button.tsx", "src/components/motion/check-button.tsx", "src/components/motion/learn-more.tsx", "src/components/motion/icon-swap.tsx", "src/components/motion/avatar-group.tsx", "src/components/motion/card-stack.tsx", "src/components/motion/gooey-menu.tsx", "src/components/motion/text-reveal.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils", "theme"],
+  },
+  {
+    name: "count-up",
+    type: U,
+    title: "CountUp",
+    description: "Geste 2 · number pop-in — un nombre qui compte puis se pose.",
+    files: ["src/components/motion/count-up.tsx"],
+    registryDependencies: ["utils"],
+  },
+  {
+    name: "tilt-card",
+    type: U,
+    title: "TiltCard",
+    description: "Geste 1 · 3D tilt — la carte suit le pointeur.",
+    files: ["src/components/motion/tilt-card.tsx"],
+    registryDependencies: ["utils"],
+  },
+  {
+    name: "like-button",
+    type: U,
+    title: "LikeButton",
+    description: "Geste 18 · like — cœur qui gonfle, couronne qui éclate, compte qui pop.",
+    files: ["src/components/motion/like-button.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils", "motion"],
+  },
+  {
+    name: "check-button",
+    type: U,
+    title: "CheckButton",
+    description: "Gestes 7 & 20 · checkbox / success check — la coche se dessine.",
+    files: ["src/components/motion/check-button.tsx"],
+    registryDependencies: ["utils", "motion"],
+  },
+  {
+    name: "learn-more",
+    type: U,
+    title: "LearnMore",
+    description: "Geste 19 · learn more hover — flèche qui avance, soulignement qui grandit.",
+    files: ["src/components/motion/learn-more.tsx"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils"],
+  },
+  {
+    name: "text-reveal",
+    type: U,
+    title: "TextReveal & ShimmerText",
+    description: "Gestes 13 & 14 · lignes qui montent, texte en attente qui scintille.",
+    files: ["src/components/motion/text-reveal.tsx"],
+    registryDependencies: ["utils"],
+  },
 ];
 
 function rewriteImports(content) {
@@ -308,7 +522,16 @@ function rewriteImports(content) {
     .replace(/from "\.\.\/\.\.\/lib\//g, 'from "@/lib/')
     .replace(/from "\.\.\/ui\//g, 'from "@/components/ui/')
     .replace(/from "\.\.\/data\//g, 'from "@/components/data/')
-    .replace(/from "\.\.\/layout\//g, 'from "@/components/layout/');
+    .replace(/from "\.\.\/layout\//g, 'from "@/components/layout/')
+    .replace(/from "\.\.\/charts\//g, 'from "@/components/charts/')
+    .replace(/from "\.\.\/forms\//g, 'from "@/components/forms/')
+    .replace(/from "\.\.\/feedback\//g, 'from "@/components/feedback/')
+    .replace(/from "\.\.\/geography\//g, 'from "@/components/geography/')
+    .replace(/from "\.\.\/property\//g, 'from "@/components/property/')
+    .replace(/from "\.\.\/intelligence\//g, 'from "@/components/intelligence/')
+    .replace(/from "\.\.\/workflow\//g, 'from "@/components/workflow/')
+    .replace(/from "\.\.\/documents\//g, 'from "@/components/documents/')
+    .replace(/from "\.\.\/motion\//g, 'from "@/components/motion/');
 }
 
 const items = itemDefs.map((def) => ({

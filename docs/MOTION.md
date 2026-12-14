@@ -26,26 +26,26 @@ Le mouvement fait partie des fondations. Tous les produits Tivela utilisent les 
 
 | # | Nom | Usage | Durée | Statut |
 | --- | --- | --- | --- | --- |
-| 1 | 3D tilt | Cartes de biens, hover profond | slow | Documenté |
-| 2 | Number pop-in | Compteurs qui passent de 0 à la valeur | slow | Documenté |
-| 3 | Text state swaps | Changement de statut sans saut de ligne | base | Documenté |
-| 4 | Confetti burst | Succès majeur (dossier validé) | slower | Documenté |
-| 5 | Gooey plus reveal | Ajout d'un élément dans une liste | slow | Documenté |
-| 6 | Icon swap | Icône qui change de sens (œil, favori) | base | Documenté |
+| 1 | 3D tilt | Cartes de biens, hover profond | slow | **Livré** (`<TiltCard>`) |
+| 2 | Number pop-in | Compteurs qui passent de 0 à la valeur | slow | **Livré** (`<CountUp>`) |
+| 3 | Text state swaps | Changement de statut sans saut de ligne | base | **Livré** (`<TextSwap>`) |
+| 4 | Confetti burst | Succès majeur (dossier validé) | slower | **Livré** (`<ConfettiBurst>`) |
+| 5 | Gooey plus reveal | Ajout d'un élément dans une liste | slow | **Livré** (`<GooeyMenu>`) |
+| 6 | Icon swap | Icône qui change de sens (œil, favori) | base | **Livré** (`<IconSwap>`) |
 | 7 | Success check | Validation en deux temps (coche) | slow | **Livré** (`.tv-check`) |
-| 8 | Avatar group hover | Révèle les membres d'un groupe | base | Documenté |
-| 9 | Card stack hover | Empilement de cartes au survol | slow | Documenté |
+| 8 | Avatar group hover | Révèle les membres d'un groupe | base | **Livré** (`<AvatarGroup>`) |
+| 9 | Card stack hover | Empilement de cartes au survol | slow | **Livré** (`<CardStack>`) |
 | 10 | Error state shake | Champ invalide | slow | **Livré** (`.tv-animate-shake`) |
-| 11 | Input clear with dissolve | Effacer le contenu d'un champ | base | Documenté |
+| 11 | Input clear with dissolve | Effacer le contenu d'un champ | base | **Livré** (`<Field clearable>` + `.tv-dissolve`) |
 | 12 | Skeleton loader and reveal | Chargement puis apparition | base/slow | **Livré** (Skeleton + fade-up) |
-| 13 | Text reveal | Titre de page qui se dévoile | slow | Documenté |
-| 14 | Shimmer text | Texte en cours de génération | 2,2 s | **Livré** (`.tv-shimmer-text`) |
-| 15 | Organic shimmer | Surface de chargement organique | 1,6 s | **Livré** (`.tv-shimmer`) |
-| 16 | Dropdown menu morph | Menu qui se déploie depuis son déclencheur | base | Documenté |
-| 17 | Toast open/close | Notification en bas d'écran | base | Documenté |
-| 18 | Like button | Favori avec micro-rebond | slow | Documenté |
-| 19 | Learn more hover | Lien qui révèle une flèche | fast | Documenté |
-| 20 | Checkbox check | Case cochée avec dessin du trait | slow | Documenté (recette `.tv-check`) |
+| 13 | Text reveal | Titre de page qui se dévoile | slow | **Livré** (`<TextReveal>`) |
+| 14 | Shimmer text | Texte en cours de génération | 2,2 s | **Livré** (`.tv-shimmer-text` + `<ShimmerText>`) |
+| 15 | Organic shimmer | Halo doux qui dérive (surface vivante) | 9 s | **Livré** (`.tv-organic`) |
+| 16 | Dropdown menu morph | Menu qui se déploie depuis son déclencheur | base | **Livré** (`.tv-menu-morph`) |
+| 17 | Toast open/close | Notification en bas d'écran | base | **Livré** (`<ToastProvider>` + `.tv-toast-in/out`) |
+| 18 | Like button | Favori avec micro-rebond | slow | **Livré** (`<LikeButton>`) |
+| 19 | Learn more hover | Lien qui révèle une flèche | fast | **Livré** (`<LearnMore>`) |
+| 20 | Checkbox check | Case cochée avec dessin du trait | slow | **Livré** (`<CheckButton>` + `.tv-check`) |
 
 ## Recettes livrées dans `styles/motion.css`
 

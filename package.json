@@ -1,6 +1,6 @@
 {
   "name": "@tivela/design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Tivela Design System — le socle commun de la famille Tivela : fondations, tokens, composants, graphiques et conventions.",
   "type": "module",

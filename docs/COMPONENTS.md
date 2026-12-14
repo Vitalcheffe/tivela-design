@@ -8,16 +8,16 @@ Chaque composant a un nom de registry, une story et des règles d'usage. Statuts
 | --- | --- | --- |
 | **Fondations** | Button, Card, Input, Textarea, Label, Badge, Skeleton, Separator, Progress, Avatar | Stable |
 | **Navigation** | Sidebar, Topbar, Breadcrumbs, PageHeader, Tabs, Select, DropdownMenu | Stable |
-| **Formulaires** | Input, Textarea, Label, Select, état invalide, focus | Stable — date picker, upload, validation à venir |
+| **Formulaires** | Field (label + aide + erreur + dissolve), DateField, UploadField, Select | Stable (v2) |
 | **Tables de données** | DataTable : tri, pagination, sélection, état vide, chargement, densité | Stable |
 | **Visualisation** | ChartFrame, LineChart, BarChart, Legend, PeriodControl, Interval, ConfidenceBadge, DataSourceNote | Stable |
-| **Géographie** | Carte, zones, parcelles, marqueurs, couches | À venir |
-| **Bien immobilier** | Fiche de bien, photos, caractéristiques, historique | À venir (modèle de données à stabiliser) |
-| **Intelligence** | Score explicable, alertes, niveaux de confiance | ConfidenceBadge livré ; score et alertes à venir |
-| **Workflow** | Étapes, dossiers, tâches, validation, historique | À venir |
-| **Feedback** | EmptyState, Skeleton, états d'erreur ; Toast et bannières | EmptyState stable, Toast à venir |
-| **Documents** | Rapports, aperçus PDF, tableaux de synthèse | À venir |
-| **Interaction** | Tooltip, Dialog, menus contextuels, raccourcis | Tooltip et Dialog stables ; raccourcis à venir |
+| **Géographie** | ZoneMap (SVG pur) : choroplèthe, marqueurs, couches, données manquantes hachurées | Stable (v2) |
+| **Bien immobilier** | PropertyCard (fiche, photo, MAD, caractéristiques), PropertyHistory (transactions / annonces / estimations) | Stable (v2) |
+| **Intelligence** | Score (jauge + facteurs pondérés + confiance), Kpi (indicateur vigilant), Alert, ConfidenceBadge | Stable (v2) |
+| **Workflow** | Stepper (étapes), TaskList (tâches & validation), Timeline (historique) | Stable (v2) |
+| **Feedback** | Toast (+ useToast), ConfirmDialog, ErrorState, EmptyState, Skeleton | Stable (v2) |
+| **Documents** | ReportPreview (aperçu avant PDF), SummaryTable (synthèse alignée) | Stable (v2) |
+| **Interaction** | Tooltip, Dialog, menus contextuels + les 20 gestes (voir MOTION.md) | Stable (v2) |
 
 ## Règles d'usage
 
@@ -32,6 +32,12 @@ Chaque composant a un nom de registry, une story et des règles d'usage. Statuts
 
 ```tsx
 import { Button, Card, DataTable, ConfidenceBadge, formatMAD, Interval } from "@tivela/design";
+import { Score, Kpi, Alert } from "@tivela/design";        // intelligence
+import { PropertyCard, PropertyHistory } from "@tivela/design"; // biens
+import { ZoneMap } from "@tivela/design";                  // géographie
+import { Stepper, TaskList, Timeline } from "@tivela/design"; // workflow
+import { ReportPreview, SummaryTable } from "@tivela/design"; // documents
+import { ToastProvider, useToast } from "@tivela/design";   // feedback
 // ou via la registry :
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/data/data-table";
@@ -39,10 +45,10 @@ import { DataTable } from "@/components/data/data-table";
 
 ## Ajouter un composant
 
-1. Créer le fichier dans la bonne famille (`ui`, `layout`, `data`, `charts`).
+1. Créer le fichier dans la bonne famille (`ui`, `layout`, `data`, `charts`, `forms`, `feedback`, `geography`, `property`, `intelligence`, `workflow`, `documents`, `motion`).
 2. Utiliser `cn()` et uniquement des classes tokens.
 3. Ajouter l'export dans `src/index.ts`.
 4. Écrire la story : variantes + 4 états + thèmes.
-5. Ajouter l'item dans `scripts/build-registry.mjs` avec ses dépendances.
+5. Ajouter l'item dans `scripts/build-registry.mjs` avec ses dépendances (et le chemin `from "../<famille>/…"` dans `rewriteImports` si nouvelle famille).
 6. `npm run registry:build && npm run typecheck`.
 7. Documenter dans ce catalogue (statut + règles).

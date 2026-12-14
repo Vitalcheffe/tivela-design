@@ -6,7 +6,8 @@ Le socle commun de la famille Tivela. Une seule base de design, six personnalit�
 
 - **Fondations** : couleurs, typographie, espacements, rayons, ombres, mouvement — des tokens DTCG compilés en CSS.
 - **Thèmes** : `vitrine`, `mre`, `invest`, `pro`, `auth`, `studio`. Mêmes composants, autre accent, autre papier, autre voix.
-- **Composants** : UI, navigation, données, graphiques — construits sur Radix, stylés avec les tokens.
+- **Composants — les 12 familles** : fondations, navigation, **formulaires**, tables de données, visualisation, **géographie** (ZoneMap SVG pur), **biens** (PropertyCard, PropertyHistory), **intelligence** (Score explicable, Kpi, Alert), **workflow** (Stepper, TaskList, Timeline), **feedback** (Toast, ConfirmDialog, ErrorState), **documents** (ReportPreview, SummaryTable), interaction — **57 items dans la registry** (v2).
+- **Mouvement — les 20 gestes** : 3D tilt, number pop-in, text swap, confetti, gooey plus, icon swap, success check, avatar group, card stack, shake, dissolve, skeleton reveal, text reveal, shimmer text, organic shimmer, menu morph, toast open/close, like, learn more, checkbox check — tous livrés, tous coupés sous `prefers-reduced-motion`.
 - **Conventions** : MAD, périodes, réel vs estimé, valeurs manquantes, incertitude — une seule règle pour tous les produits.
 - **Distribution** : `registry.json` compatible shadcn, pour que chaque repo produit consomme les mêmes composants sans les forker.
 

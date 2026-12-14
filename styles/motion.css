@@ -1,0 +1,99 @@
+/* Tivela motion recipes — one motion language for the whole family.
+   Durations and easings come from tokens so every product moves the same way. */
+
+@keyframes tv-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tv-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tv-pop {
+  0% { opacity: 0; transform: scale(0.94); }
+  60% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes tv-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes tv-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes tv-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes tv-check {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes tv-slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tv-raise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.tv-animate-fade-up { animation: tv-fade-up var(--tv-duration-slow) var(--tv-ease-standard) both; }
+.tv-animate-fade-in { animation: tv-fade-in var(--tv-duration-base) var(--tv-ease-standard) both; }
+.tv-animate-pop { animation: tv-pop var(--tv-duration-base) var(--tv-ease-standard) both; }
+.tv-animate-shake { animation: tv-shake var(--tv-duration-slow) var(--tv-ease-standard) both; }
+.tv-animate-slide-right { animation: tv-slide-in-right var(--tv-duration-slow) var(--tv-ease-standard) both; }
+.tv-animate-raise { animation: tv-raise var(--tv-duration-slower) var(--tv-ease-standard) both; }
+.tv-animate-pulse { animation: tv-pulse 2s var(--tv-ease-standard) infinite; }
+
+.tv-shimmer {
+  background: linear-gradient(90deg, var(--muted) 20%, var(--card) 40%, var(--muted) 60%);
+  background-size: 200% 100%;
+  animation: tv-shimmer 1.6s linear infinite;
+}
+
+.tv-shimmer-text {
+  background: linear-gradient(90deg, var(--muted-foreground) 20%, var(--foreground) 45%, var(--muted-foreground) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tv-shimmer 2.2s linear infinite;
+}
+
+.tv-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: tv-check var(--tv-duration-slow) var(--tv-ease-standard) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-animate-fade-up,
+  .tv-animate-fade-in,
+  .tv-animate-pop,
+  .tv-animate-shake,
+  .tv-animate-slide-right,
+  .tv-animate-raise,
+  .tv-animate-pulse,
+  .tv-shimmer,
+  .tv-shimmer-text,
+  .tv-check path {
+    animation: none;
+  }
+  .tv-shimmer-text {
+    color: var(--foreground);
+    background: none;
+  }
+}

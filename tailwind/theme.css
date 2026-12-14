@@ -1,0 +1,65 @@
+/* Tailwind v4 theme bridge — maps Tivela tokens to utility namespaces.
+   Import after `@import "tailwindcss";`. */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-foreground: var(--accent-2-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--tv-font-sans);
+  --font-display: var(--tv-font-display);
+  --font-mono: var(--tv-font-mono);
+
+  --text-xs: var(--tv-text-xs);
+  --text-xs--line-height: var(--tv-leading-xs);
+  --text-sm: var(--tv-text-sm);
+  --text-sm--line-height: var(--tv-leading-sm);
+  --text-base: var(--tv-text-base);
+  --text-base--line-height: var(--tv-leading-base);
+  --text-lg: var(--tv-text-lg);
+  --text-lg--line-height: var(--tv-leading-lg);
+  --text-xl: var(--tv-text-xl);
+  --text-xl--line-height: var(--tv-leading-xl);
+  --text-2xl: var(--tv-text-2xl);
+  --text-2xl--line-height: var(--tv-leading-2xl);
+  --text-3xl: var(--tv-text-3xl);
+  --text-3xl--line-height: var(--tv-leading-3xl);
+  --text-4xl: var(--tv-text-4xl);
+  --text-4xl--line-height: var(--tv-leading-4xl);
+  --text-5xl: var(--tv-text-5xl);
+  --text-5xl--line-height: var(--tv-leading-5xl);
+
+  --radius-sm: var(--tv-radius-sm);
+  --radius-md: var(--tv-radius-md);
+  --radius-lg: var(--tv-radius-lg);
+  --radius-xl: var(--tv-radius-xl);
+  --radius-2xl: var(--tv-radius-2xl);
+
+  --shadow-xs: var(--tv-shadow-xs);
+  --shadow-sm: var(--tv-shadow-sm);
+  --shadow-md: var(--tv-shadow-md);
+  --shadow-lg: var(--tv-shadow-lg);
+
+  --ease-standard: var(--tv-ease-standard);
+  --ease-emphasized: var(--tv-ease-emphasized);
+  --ease-exit: var(--tv-ease-exit);
+}

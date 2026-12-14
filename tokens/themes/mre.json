@@ -1,0 +1,11 @@
+{
+  "id": "mre",
+  "label": "MRE",
+  "description": "Marocains du monde : achat au pays, projets de vie, confiance et distance. Accent Majorelle, papier légèrement frais.",
+  "background": "#F9FAFC",
+  "card": "#FFFFFF",
+  "accent": "#2F4FB3",
+  "accentSoft": "#E8EDF9",
+  "accent2": "#6D86D6",
+  "chart": ["#2F4FB3", "#7C93DD", "#B9C6EC", "#8A7A69", "#B5471F"]
+}

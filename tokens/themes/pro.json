@@ -1,0 +1,11 @@
+{
+  "id": "pro",
+  "label": "Pro",
+  "description": "Professionnels de l'immobilier : outils, volume, efficacité. Accent acier, densité compacte.",
+  "background": "#F8FAFB",
+  "card": "#FFFFFF",
+  "accent": "#2F4E63",
+  "accentSoft": "#E7EEF3",
+  "accent2": "#5A7A8F",
+  "chart": ["#2F4E63", "#5E7E92", "#A9BECB", "#8A7A69", "#B5471F"]
+}

@@ -1,0 +1,77 @@
+/* Tivela Design System — base layer. Imported after tokens.css. */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--tv-font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: var(--tv-text-base);
+    line-height: var(--tv-leading-base);
+    font-weight: var(--tv-weight-regular);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--tv-weight-semibold);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Editorial display style — the family's typographic signature. */
+.tv-display {
+  font-family: var(--tv-font-display);
+  font-weight: var(--tv-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.tv-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-prose {
+  max-width: var(--tv-max-prose);
+  font-size: var(--tv-text-base);
+  line-height: var(--tv-leading-base);
+  color: var(--foreground);
+}
+
+.tv-prose p + p {
+  margin-top: var(--tv-space-4);
+}

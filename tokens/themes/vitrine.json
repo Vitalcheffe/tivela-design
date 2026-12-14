@@ -1,0 +1,11 @@
+{
+  "id": "vitrine",
+  "label": "Vitrine",
+  "description": "Le site institutionnel tivela.ma. Voix éditoriale, chaleureuse, orientée découverte et confiance.",
+  "background": "#FBF8F3",
+  "card": "#FFFFFF",
+  "accent": "#B5471F",
+  "accentSoft": "#F7E7DE",
+  "accent2": "#C97A50",
+  "chart": ["#B5471F", "#D98A63", "#8A6B4F", "#4A3F34", "#1F7A4D"]
+}

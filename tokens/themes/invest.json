@@ -1,0 +1,11 @@
+{
+  "id": "invest",
+  "label": "Invest",
+  "description": "Investisseurs : rendement, risque, comparaison. Accent vert profond, sobriété analytique.",
+  "background": "#F8FBF9",
+  "card": "#FFFFFF",
+  "accent": "#1E6B4F",
+  "accentSoft": "#E3F0EA",
+  "accent2": "#4F8F75",
+  "chart": ["#1E6B4F", "#5C9C82", "#A9C9BB", "#8A7A69", "#B5471F"]
+}

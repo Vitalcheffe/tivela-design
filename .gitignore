@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-storybook
+storybook-static
+*.log
+.DS_Store
+.env
+.env.local

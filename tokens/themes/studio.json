@@ -1,0 +1,11 @@
+{
+  "id": "studio",
+  "label": "Studio",
+  "description": "Back-office Tivela : administration, modération, données. Accent violet, densité compacte, focus clavier.",
+  "background": "#FAF9FC",
+  "card": "#FFFFFF",
+  "accent": "#57458C",
+  "accentSoft": "#ECE8F6",
+  "accent2": "#8373B8",
+  "chart": ["#57458C", "#8373B8", "#B5A9D6", "#8A7A69", "#B5471F"]
+}

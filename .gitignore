@@ -1,8 +1,25 @@
-node_modules
-dist
-dist-storybook
-storybook-static
+# Dépendances et builds
+node_modules/
+.next/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Checkouts locaux des autres repos de la famille (clonés dans repos/)
+repos/*
+!repos/tivela-design/
+
+# État privé de l'agent (clés, état de session) — jamais dans git
+.agent/
+.secrets/
+
+# Fichiers de travail éphémères
 *.log
 .DS_Store
 .env
-.env.local
+.env.*
+!.env.example
+
+# Captures de travail à la racine — les captures canoniques vivent dans docs/img/
+/*.png

@@ -23,3 +23,6 @@ repos/*
 
 # Captures de travail à la racine — les captures canoniques vivent dans docs/img/
 /*.png
+tool-results/
+upload/
+bun.lock

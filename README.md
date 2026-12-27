@@ -61,8 +61,8 @@ scripts/           build-tokens.mjs, build-registry.mjs
                    + le kit QA du re-sourcing (python3, Playwright) :
                    qa_scanN.py (vitrine), qa_intel_scanN.py (produit
                    Intelligence), qa_products_scanN.py (4 filiales) —
-                   le dernier cycle vivant fait foi (scan 21 : qa_scan21.py,
-                   qa_intel_scan21.py, qa_products_scan21.py) ;
+                   le dernier cycle vivant fait foi (scan 22 : qa_scan22.py,
+                   qa_intel_scan22.py, qa_products_scan22.py) ;
                    corp-qa.cjs, finalize-session.py
 styles/            tokens.css (généré), base.css, motion.css, globals.css
 tailwind/theme.css Pont Tailwind v4 -> tokens
